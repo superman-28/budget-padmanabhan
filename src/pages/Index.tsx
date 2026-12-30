@@ -215,8 +215,10 @@ const Index = () => {
       <div className="mx-auto max-w-7xl space-y-5 px-4 py-5 sm:px-7 sm:py-8">
         <DashboardHeader selectedDate={selectedDate} onDateChange={setSelectedDate} displayName={user?.displayName} />
         <QuickStats transactions={transactions} selectedDate={selectedDate} />
-        <MonthlyPlan userId={user!.uid} transactions={transactions} selectedDate={selectedDate} />
-        <RecurringBills userId={user!.uid} categories={categories} />
+        <div className="grid items-start gap-4 xl:grid-cols-2">
+          <MonthlyPlan userId={user!.uid} transactions={transactions} selectedDate={selectedDate} />
+          <RecurringBills userId={user!.uid} categories={categories} />
+        </div>
         <div className="grid gap-4 md:grid-cols-2"><StatementImport transactions={transactions} categories={categories} userEmail={user?.email || ''} onImport={addImportedTransactions} /><BankCsvImport transactions={transactions} categories={categories} userEmail={user?.email || ''} onImport={addImportedTransactions} /></div>
         
         <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
