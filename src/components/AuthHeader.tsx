@@ -3,7 +3,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
-import { LogOut, Bell, Landmark, Home, MapPin, Users, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+import { LogOut, Bell, Landmark, Home, MapPin, Users, Repeat, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { NotificationPanel } from './NotificationPanel';
 import { notificationService, Notification } from '@/services/notificationService';
@@ -71,6 +71,7 @@ const AuthHeader = ({ collapsed = false, onToggleSidebar }: AuthHeaderProps) => 
     { label: 'Groups', path: '/groups', icon: Users },
     { label: 'Loans', path: '/loans', icon: Landmark },
     { label: 'Events', path: '/events', icon: MapPin },
+    { label: 'Subscriptions', path: '/subscriptions', icon: Repeat },
   ];
 
   const isCurrent = (path: string) =>
@@ -184,7 +185,7 @@ const AuthHeader = ({ collapsed = false, onToggleSidebar }: AuthHeaderProps) => 
         </div>
       </header>
 
-      <nav aria-label="Main navigation" className="mobile-bottom-nav fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t-2 border-foreground bg-background px-2 pt-2 lg:hidden">
+      <nav aria-label="Main navigation" className="mobile-bottom-nav fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t-2 border-foreground bg-background px-2 pt-2 lg:hidden">
         {navItems(true)}
       </nav>
 
