@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { endOfMonth, format, isWithinInterval, startOfMonth } from 'date-fns';
-import { CalendarClock, Check, Pencil, Wallet } from 'lucide-react';
+import { CalendarClock, Check, ChevronDown, Pencil, Wallet } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -75,6 +75,7 @@ export const MonthlyPlan = ({ userId, transactions, selectedDate }: MonthlyPlanP
   const [bills, setBills] = useState<RecurringBill[]>([]);
   const [budgetLoading, setBudgetLoading] = useState(true);
   const [editing, setEditing] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
   const [draft, setDraft] = useState('');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
@@ -161,15 +162,20 @@ export const MonthlyPlan = ({ userId, transactions, selectedDate }: MonthlyPlanP
             Compare your monthly spending limit with recorded expenses.
           </p>
         </div>
-        {budget !== null && !editing && (
-          <Button variant="outline" size="sm" onClick={() => { setDraft(String(budget)); setEditing(true); }}>
-            <Pencil className="mr-1.5 h-3.5 w-3.5" />
-            Adjust
+        <div className="flex shrink-0 items-center gap-1">
+          {budget !== null && !editing && (
+            <Button variant="outline" size="sm" onClick={() => { setDraft(String(budget)); setEditing(true); }}>
+              <Pencil className="mr-1.5 h-3.5 w-3.5" />
+              Adjust
+            </Button>
+          )}
+          <Button variant="ghost" size="icon" aria-label={collapsed ? 'Expand monthly plan' : 'Collapse monthly plan'} aria-expanded={!collapsed} aria-controls="monthly-plan-content" onClick={() => setCollapsed((value) => !value)}>
+            <ChevronDown className={`h-4 w-4 transition-transform ${collapsed ? '-rotate-90' : 'rotate-0'}`} />
           </Button>
-        )}
+        </div>
       </CardHeader>
 
-      <CardContent className="space-y-4">
+      {!collapsed && <CardContent id="monthly-plan-content" className="space-y-4">
         {editing ? (
           <div className="max-w-md space-y-2">
             <Label htmlFor="monthly-plan-amount">Spending limit for {format(selectedDate, 'MMMM yyyy')}</Label>
@@ -284,7 +290,7 @@ export const MonthlyPlan = ({ userId, transactions, selectedDate }: MonthlyPlanP
             )}
           </div>
         )}
-      </CardContent>
+      </CardContent>}
     </Card>
   );
 };

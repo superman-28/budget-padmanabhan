@@ -308,6 +308,14 @@ export const firestoreService = {
     return result.id;
   },
 
+  async updateRecurringBill(userId: string, bill: RecurringBill) {
+    const { id, ...billData } = bill;
+    await updateDoc(doc(db, 'users', userId, 'recurringBills', id), {
+      ...billData,
+      updatedAt: Timestamp.now(),
+    });
+  },
+
   async deleteRecurringBill(userId: string, billId: string) {
     await deleteDoc(doc(db, 'users', userId, 'recurringBills', billId));
   },
