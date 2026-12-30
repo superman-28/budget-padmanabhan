@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { CalendarClock, Plus, Trash2 } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -54,7 +55,7 @@ export const RecurringBills = ({ userId, categories }: RecurringBillsProps) => {
   };
 
   return <Card className="border-2 border-foreground shadow-sm">
-    <CardHeader className="pb-3"><CardTitle className="flex items-center gap-2 text-base"><CalendarClock className="h-5 w-5 text-primary" />Recurring bills</CardTitle><p className="text-xs text-muted-foreground">Add regular monthly bills to see what’s coming due.</p></CardHeader>
+    <CardHeader className="flex-row items-start justify-between gap-3 pb-3"><div><CardTitle className="flex items-center gap-2 text-base"><CalendarClock className="h-5 w-5 text-primary" />Recurring bills</CardTitle><p className="mt-1 text-xs text-muted-foreground">Add regular monthly bills to see what’s coming due.</p></div><Button asChild size="sm" variant="outline" className="shrink-0"><Link to="/subscriptions">Manage subscriptions</Link></Button></CardHeader>
     <CardContent className="space-y-4">
       <form onSubmit={addBill} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-1"><Label htmlFor="recurring-name">Bill name</Label><Input id="recurring-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Internet" /></div>
